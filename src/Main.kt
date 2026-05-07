@@ -19,7 +19,8 @@ fun main() {
             0. Salir
             ====================================
             Seleccione una opción:
-            """.trimIndent()
+            """.
+            trimIndent()
         )
         opcion = readln()
         when (opcion) {
