@@ -1,14 +1,34 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-fun main() {
-    val name = "Kotlin"
-    //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-    // to see how IntelliJ IDEA suggests fixing it.
-    println("Hello, " + name + "!")
+import agendamientoDeCitas.Cita
+import agendamientoDeCitas.Menu
+import agendamientoDeCitas.Paciente
 
-    for (i in 1..5) {
-        //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-        // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-        println("i = $i")
-    }
+fun main() {
+    val pacientes: MutableList<Paciente> = mutableListOf()
+    val citas: MutableList<Cita> = mutableListOf()
+
+    var opcion: String
+    do {
+        println(
+            """
+
+            ===== SISTEMA DE CITAS MÉDICAS =====
+            1. Registrar paciente
+            2. Agendar cita
+            3. Cancelar cita
+            4. Ver resumen de citas
+            0. Salir
+            ====================================
+            Seleccione una opción:
+            """.trimIndent()
+        )
+        opcion = readln()
+        when (opcion) {
+            "1" -> Menu.registrarPaciente(pacientes)
+            "2" -> Menu.agendarCita(pacientes, citas)
+            "3" -> Menu.cancelarCita(citas)
+            "4" -> Menu.mostrarResumen(citas)
+            "0" -> println("Hasta luego.")
+            else -> println("Opción inválida.")
+        }
+    } while (opcion != "0")
 }
